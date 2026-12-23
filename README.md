@@ -102,13 +102,15 @@ flowchart TB
 
 ## Screenshots and Demo
 
+The Mermaid network diagram is already in the Architecture section above.
+
 | Item | Link |
 |---|---|
-| Proxmox dashboard showing `pve` and container `100 (pihole)` | [Screenshot] |
-| Pi-hole dashboard | [Screenshot] |
-| Tailscale machines list | [Screenshot] |
-| Network diagram | [Image or diagram] |
-| Short walkthrough video | [Loom or YouTube link] |
+| Proxmox dashboard showing `pve` and container `100 (pihole)` | <img src="screenshots/proxmox-dashboard.png" alt="Proxmox VE Dashboard showing pve online with CPU, memory, and storage analytics" width="280"> |
+| Pi-hole dashboard | <img src="screenshots/pihole-dashboard.png" alt="Pi-hole Dashboard showing 83,263 total queries, 7,972 blocked, 9.6 percent, and 87,680 domains on lists" width="280"> |
+| Tailscale machines list | <img src="screenshots/tailscale-machines.png" alt="Tailscale VPN connected machines: pve, iphone182, and desktop-mf4isas" width="280"> |
+| Network diagram | See the Mermaid diagram in Architecture above |
+| Short walkthrough video | Video demo coming soon. |
 
 ---
 
