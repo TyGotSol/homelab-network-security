@@ -1,6 +1,6 @@
 # Tyriq's Homelab: Proxmox, Pi-hole DNS, and Tailscale
 
-**Tyriq Gholston** | Raleigh, NC | Cisco CCNA (Dec 2026) | Cisco CCST Networking | CompTIA Security+ (in progress) | AAS Cybersecurity, Wake Tech (in progress)
+**Tyriq Gholston** | Raleigh, NC | Cisco CCNA (Dec 2026) | Cisco CCST Networking | CompTIA Security+ (in progress) | AAS Cybersecurity, Wake Tech
 
 I built this homelab on a Proxmox VE server to get hands-on with the networking, DNS, and remote access work that Tier 1 NOC, Tier 1 SOC, and Associate Sales Engineer roles deal with every day. It runs Pi-hole as the DNS server for my whole home network, and Tailscale gives me secure remote access from outside my home.
 
@@ -69,11 +69,11 @@ flowchart TB
 
 ### Case: Tailscale DNS override broke connectivity
 
-- **Problem:** After I set Pi-hole as the router's primary DNS, I turned on Tailscale's "Override local DNS" setting. Right after that, [what stopped working, e.g. "messages and replies stopped working"].
-- **What I checked:** [Which DNS settings and devices I compared, e.g. the Tailscale DNS settings, the Pi-hole IP, and the router's DNS setting]
-- **Root cause:** [What was actually causing it]
-- **Fix:** [What I changed to fix it]
-- **What I learned:** [One or two lines, e.g. why two DNS settings can conflict and how to test DNS first when something "can't connect"]
+- **Problem:** After I set Pi-hole as the router's primary DNS, I turned on Tailscale's "Override local DNS" setting. Right after that, the gaming PC acted like it was offline.
+- **What I checked:** The Tailscale DNS settings (Override DNS on, with Pi-hole `192.168.86.147` as the nameserver). I compared the gaming PC's IP (`192.168.7.149` on the MeshForce network) with the Pi-hole and Proxmox IPs (`192.168.86.x` on my own router). I tested with `ping 192.168.86.254` and `nslookup google.com 192.168.86.147`.
+- **Root cause:** The gaming PC and Pi-hole were on two different networks. With Override DNS on, the PC sent all its DNS requests to Pi-hole through Tailscale. But Tailscale wasn't passing traffic to the `192.168.86.0/24` network yet. DNS requests timed out, so the PC acted like it was offline.
+- **Fix:** I turned on IP forwarding on the Proxmox server (`net.ipv4.ip_forward = 1`). I also made sure the `192.168.86.0/24` subnet route was approved in the Tailscale admin page. After that, the `ping` and `nslookup` tests both worked, and I turned Override DNS back on.
+- **What I learned:** When something "can't connect," test DNS first with `nslookup` and test reachability with `ping`, since a dead DNS server looks just like no internet. A DNS server on another network only works if the route to it works too.
 - **Skills shown:** DNS troubleshooting, VPN configuration, checking one change at a time
 
 ### Other lab work
@@ -102,17 +102,19 @@ flowchart TB
 
 ## Screenshots and Demo
 
+The Mermaid network diagram is already in the Architecture section above.
+
 | Item | Link |
 |---|---|
-| Proxmox dashboard showing `pve` and container `100 (pihole)` | [Screenshot] |
-| Pi-hole dashboard | [Screenshot] |
-| Tailscale machines list | [Screenshot] |
-| Network diagram | [Image or diagram] |
-| Short walkthrough video | [Loom or YouTube link] |
+| Proxmox dashboard showing `pve` and container `100 (pihole)` | <img src="screenshots/proxmox-dashboard.png" alt="Proxmox VE Dashboard showing pve online with CPU, memory, and storage analytics" width="280"> |
+| Pi-hole dashboard | <img src="screenshots/pihole-dashboard.png" alt="Pi-hole Dashboard showing 83,263 total queries, 7,972 blocked, 9.6 percent, and 87,680 domains on lists" width="280"> |
+| Tailscale machines list | <img src="screenshots/tailscale-machines.png" alt="Tailscale VPN connected machines: pve, iphone182, and desktop-mf4isas" width="280"> |
+| Network diagram | See the Mermaid diagram in Architecture above |
+| Short walkthrough video | Video demo coming soon. |
 
 ---
 
 ## Contact
 
 - **LinkedIn:** [linkedin.com/in/tyriq-gholston-60397a290](https://www.linkedin.com/in/tyriq-gholston-60397a290)
-- **Email:** [Email address]
+- **Email:** [demeatress10@gmail.com](mailto:demeatress10@gmail.com)
