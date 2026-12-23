@@ -69,11 +69,11 @@ flowchart TB
 
 ### Case: Tailscale DNS override broke connectivity
 
-- **Problem:** After I set Pi-hole as the router's primary DNS, I turned on Tailscale's "Override local DNS" setting. Right after that, [what stopped working, e.g. "messages and replies stopped working"].
-- **What I checked:** [Which DNS settings and devices I compared, e.g. the Tailscale DNS settings, the Pi-hole IP, and the router's DNS setting]
-- **Root cause:** [What was actually causing it]
-- **Fix:** [What I changed to fix it]
-- **What I learned:** [One or two lines, e.g. why two DNS settings can conflict and how to test DNS first when something "can't connect"]
+- **Problem:** After I set Pi-hole as the router's primary DNS, I turned on Tailscale's "Override local DNS" setting. Right after that, the gaming PC acted like it was offline.
+- **What I checked:** The Tailscale DNS settings (Override DNS on, with Pi-hole `192.168.86.147` as the nameserver). I compared the gaming PC's IP (`192.168.7.149` on the MeshForce network) with the Pi-hole and Proxmox IPs (`192.168.86.x` on my own router). I tested with `ping 192.168.86.254` and `nslookup google.com 192.168.86.147`.
+- **Root cause:** The gaming PC and Pi-hole were on two different networks. With Override DNS on, the PC sent all its DNS requests to Pi-hole through Tailscale. But Tailscale wasn't passing traffic to the `192.168.86.0/24` network yet. DNS requests timed out, so the PC acted like it was offline.
+- **Fix:** I turned on IP forwarding on the Proxmox server (`net.ipv4.ip_forward = 1`). I also made sure the `192.168.86.0/24` subnet route was approved in the Tailscale admin page. After that, the `ping` and `nslookup` tests both worked, and I turned Override DNS back on.
+- **What I learned:** When something "can't connect," test DNS first with `nslookup` and test reachability with `ping`, since a dead DNS server looks just like no internet. A DNS server on another network only works if the route to it works too.
 - **Skills shown:** DNS troubleshooting, VPN configuration, checking one change at a time
 
 ### Other lab work
