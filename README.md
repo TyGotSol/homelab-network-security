@@ -1,6 +1,6 @@
 # Tyriq's Homelab: Proxmox, Pi-hole DNS, and Tailscale
 
-**Tyriq Gholston** | Raleigh, NC | Cisco CCNA (Dec 2026) | Cisco CCST Networking | CompTIA Security+ (in progress) | AAS Cybersecurity, Wake Tech (in progress)
+**Tyriq Gholston** | Raleigh, NC | Cisco CCNA (Dec 2026) | Cisco CCST Networking | CompTIA Security+ (in progress) | AAS Cybersecurity, Wake Tech
 
 I built this homelab on a Proxmox VE server to get hands-on with the networking, DNS, and remote access work that Tier 1 NOC, Tier 1 SOC, and Associate Sales Engineer roles deal with every day. It runs Pi-hole as the DNS server for my whole home network, and Tailscale gives me secure remote access from outside my home.
 
@@ -117,4 +117,4 @@ The Mermaid network diagram is already in the Architecture section above.
 ## Contact
 
 - **LinkedIn:** [linkedin.com/in/tyriq-gholston-60397a290](https://www.linkedin.com/in/tyriq-gholston-60397a290)
-- **Email:** [Email address]
+- **Email:** [demeatress10@gmail.com](mailto:demeatress10@gmail.com)
